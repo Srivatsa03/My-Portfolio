@@ -11,7 +11,6 @@ import {
 } from "motion/react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { ModeToggle } from "../theme-toggle";
 import { useTheme } from "next-themes";
 import { AnimatedLogo } from "../ui/logo-animation"
 import { useTransitionRouter } from "next-view-transitions";
@@ -329,7 +328,6 @@ export const Navbar = ({
                 </span>
               </a>
               <CommandPaletteButton />
-              <ModeToggle />
             </div>
           </nav>
         </motion.div>

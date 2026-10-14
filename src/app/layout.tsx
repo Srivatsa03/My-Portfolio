@@ -85,7 +85,9 @@ export default function RootLayout({
         <body
           className={`${geistSans.variable} ${geistMono.variable} ${pacifico.variable} antialiased relative`}
         >
-          <ThemeProvider attribute="class" defaultTheme="dark">
+          {/* Dark only. A fresh storage key, so a light choice saved before
+              can't come back through the logo or the globe. */}
+          <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false} storageKey="theme-dark">
             <LiquidWallpaper />
             <LiquidLens />
             <Navbar navItems={data.nav} />

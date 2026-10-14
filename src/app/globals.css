@@ -35,7 +35,7 @@
   }
 }
 
-/* Smooth 360° rotation used by the theme-toggle icon. */
+/* Smooth 360° rotation, for the star icons on hover. */
 @keyframes spin-grow {
   0% {
     transform: rotate(0deg);
@@ -588,8 +588,8 @@ html:not(.dark) {
 
 /* ------------------------------------------------------------------------
  * Wallpaper: the Milky Way over snowy mountains. Photo on Unsplash by
- * Benjamin Voros, credited in the footer. The veil keeps text that sits
- * straight on the photo readable: a light mist by day, a dark one at night.
+ * Benjamin Voros, credited in the footer. The site is dark only; the veil
+ * keeps text that sits straight on the photo readable.
  * ---------------------------------------------------------------------- */
 body {
   background-color: var(--page);
@@ -603,11 +603,6 @@ body {
   }
 }
 .liquid-wallpaper-veil {
-  background:
-    radial-gradient(65% 50% at 50% 40%, rgb(255 255 255 / 0.55), transparent 75%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.4));
-}
-.dark .liquid-wallpaper-veil {
   background:
     radial-gradient(65% 50% at 50% 40%, rgb(3 5 14 / 0.55), transparent 75%),
     linear-gradient(180deg, rgb(4 6 16 / 0.3), rgb(4 6 16 / 0.5));
