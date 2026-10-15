@@ -6,7 +6,7 @@ context: Client project for CCC Intelligent Solutions
 role: Led a team of 5+ engineers
 dates: Aug 2025 - Dec 2025
 status: Delivered
-order: 5
+order: 6
 featured: true
 cover: /projects/metarag.png
 stack: [Python, LangChain, Embeddings, GPU inference, RAG]

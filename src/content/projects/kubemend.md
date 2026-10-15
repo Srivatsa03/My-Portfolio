@@ -6,7 +6,7 @@ context: Technical report and live demo
 role: Author
 dates: Aug 2026 - Present
 status: v0.2.0, alpha
-order: 3
+order: 4
 featured: true
 cover: /projects/media/kubemend-console-crop.jpg
 hero: /projects/media/kubemend-demo.gif
