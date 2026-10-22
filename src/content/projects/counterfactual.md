@@ -6,7 +6,7 @@ context: CS421, team of 4
 role: Wrote the initial FEVER preprocessing (claim extraction, evidence resolution) and the counterfactual template
 dates: Feb 2026 - Apr 2026
 status: Complete
-order: 9
+order: 10
 featured: false
 cover: /projects/counterfactual.png
 stack: [Python, Transformers, bitsandbytes, Ollama, Phi-3 Mini, Mistral 7B, Llama 3.1 8B]

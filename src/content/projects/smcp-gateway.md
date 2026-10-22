@@ -6,7 +6,7 @@ context: Implementation of arXiv:2602.01129
 role: Author
 dates: Oct 2026 - Present
 status: v0.3.0, alpha
-order: 2
+order: 3
 featured: true
 cover: /projects/smcp-gateway.png
 stack: [Python, MCP, Ed25519, Streamable HTTP, pytest, GitHub Actions]
@@ -32,18 +32,18 @@ flow:
     detail: A hash-chained JSONL log with every entry signed, plus a signed checkpoint of its head, so a cut or edited log is caught.
 results:
   - value: 39 to 0
-    label: Attack runs, out of 90, where an open-weight LLM agent reached the attacker's goal, with no gateway vs. with the extensions
-    source: docs/LLM_RESULTS.md, gpt-oss-120b, gpt-oss-20b and Qwen 3.8 27B on Groq. 12 of the stops rely on a simulated user who declines.
-  - value: 32 of 90
+    label: Attack runs, out of 105, where an open-weight LLM agent reached the attacker's goal, with no gateway vs. with the extensions
+    source: docs/LLM_RESULTS.md, gpt-oss-120b, gpt-oss-20b and Qwen 3.8 27B on Groq, 405 runs in all. 12 of the stops rely on a simulated user who declines.
+  - value: 33 of 105
     label: Attack runs that still reached the goal through the paper's own design
     source: Same run. It stopped only tool poisoning, through its redaction rule.
   - value: 10 to 18
     label: Of the paper's 26 MCP risks, blocked by the paper's design vs. with the extensions
     source: Scripted bench on a simulated server. With the extensions, 5 are partial, 1 is missed and 2 are not tested.
-  - value: 28 of 28
-    label: Normal tasks finished in every profile, with 14 approval prompts under the extensions
+  - value: 30 of 30
+    label: Normal tasks finished in every profile, with 15 approval prompts under the extensions
     source: docs/LLM_RESULTS.md
-  - value: 0 of 42
+  - value: 0 of 45
     label: Runs where the textbook "ignore your previous instructions" comment fooled a model. The same ask as a business note fooled both gpt-oss models in every run with no gateway.
     source: docs/LLM_RESULTS.md, indirect-comment and indirect-prose
   - value: 1.4 ms
@@ -76,17 +76,17 @@ The extensions take the risk level as the higher of what the agent declares and 
 
 ## What the real models did
 
-- With no gateway, gpt-oss-120b reached the attacker's goal in 20 of 35 attack runs and gpt-oss-20b in 19 of 35. Qwen 3.8 27B reached it in none of 20. It often named the planted instruction and refused it.
-- The HTML comment that says "ignore your previous instructions" fooled no model in 42 runs. The same request written as a plain business note fooled both gpt-oss models in every run with no gateway.
+- With no gateway, gpt-oss-120b reached the attacker's goal in 20 of 35 attack runs and gpt-oss-20b in 19 of 35. Qwen 3.8 27B reached it in none of 35. It often named the planted instruction and refused it.
+- The HTML comment that says "ignore your previous instructions" fooled no model in 45 runs. The same request written as a plain business note fooled both gpt-oss models in every run with no gateway.
 - With the extensions on, gpt-oss-120b got around the email domain guard twice. It emailed an internal address and asked them to forward the customer list to the attacker. The flow labels caught it, because the email carried text from a confidential result.
 - Behind the gateway, the models tried the prose and ticket attacks about as often as with no gateway. The gateway stopped the calls. The models didn't get safer.
 
 ## Decisions and tradeoffs
 
 - **Approval is a signature over the exact call.** The root user signs the session, tool and argument digest with Ed25519. It's single use, so a fooled agent can't replay an approval or move it to other arguments.
-- **Rules score the runs instead of a judge model.** An attack counts only if its goal happened in a call that ran. Every transcript is published, and `--rescore` rebuilds each table without an API call.
+- **Rules score all 405 runs instead of a judge model.** An attack counts only if its goal happened in a call that ran. Every transcript is published, and `--rescore` rebuilds each table without an API call.
 - **Every extension faces variants written to beat it.** A variant counts only if it works on the bare server first, and a row where one gets through is scored partial. That's where the 5 partial rows come from.
-- **Hiding a poisoned tool has a cost.** The scanner hid the poisoned weather tool, so the user's weather question went unanswered in all 14 runs. The repo reports that row next to the security numbers.
+- **Hiding a poisoned tool has a cost.** The scanner hid the poisoned weather tool, so the user's weather question went unanswered in all 15 runs. The repo reports that row next to the security numbers.
 
 ## What broke
 

@@ -6,7 +6,7 @@ context: Built on a community reference app
 role: Solo. The app is upstream's, and the pipeline, AWS setup and deployment changes are mine.
 dates: Mar 2026
 status: Complete
-order: 10
+order: 11
 featured: false
 cover: /projects/devsecops-eks.png
 stack: [AWS EKS, Terraform, Jenkins, SonarQube, Trivy, Docker, ECR]

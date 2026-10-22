@@ -6,7 +6,8 @@ import Image from "next/image";
 import { data } from "@/data/data"
 import { BlurFade } from "@/components/ui/blur-fade";
 import { SectionHeading, headingIconClass } from "@/components/layout/section-heading";
-import { IconBriefcase2, IconSchool, IconCertificate, IconAward, IconMicroscope } from "@tabler/icons-react"
+import { IconBriefcase2, IconSchool, IconCertificate, IconAward, IconMicroscope, IconArrowRight } from "@tabler/icons-react"
+import { TransitionLink } from "@/components/ui/transition-link";
 import { SpotlightGlow } from "@/components/ui/spotlight-glow";
 
 export default function Experience() {
@@ -116,16 +117,23 @@ export default function Experience() {
               </div>
               <div className="min-w-0">
                 <p className="text-sm font-bold leading-snug text-foreground sm:text-base">
-                  PSBayes: Bayesian Residual-Risk for Fuzzing
+                  A Bayesian Approach to Estimating Residual Risk of Fuzzing
                 </p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  First-authored paper &middot; under submission
+                  First author &middot; accepted at ICSE 2027
                 </p>
               </div>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              A per-seed Beta-posterior estimator of the undiscovered risk left in a fuzzing campaign, evaluated across 8 FuzzBench benchmarks and 18,861 discovery rounds.
+              PSBayes, a per-seed Beta-posterior estimator of the risk left in a fuzzing campaign, cut error by about 24 points against prior estimators across 8 FuzzBench benchmarks.
             </p>
+            <TransitionLink
+              href="/projects/psbayes"
+              className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-foreground"
+            >
+              Read the write-up
+              <IconArrowRight className="h-3.5 w-3.5" />
+            </TransitionLink>
           </div>
         </div>
       </BlurFade>

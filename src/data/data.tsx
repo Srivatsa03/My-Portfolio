@@ -9,7 +9,7 @@ export const data = {
       date: "Aug 2026 - Present",
       location: "Chicago, IL",
       description:
-        "Building a system that translates C to Rust and validates each port with differential fuzzing across CRUST-bench and DARPA TRACTOR. First author on PSBayes, a Bayesian estimator of residual fuzzing risk built on Google FuzzBench and LLVM. Paper under submission.",
+        "Building a system that translates C to Rust and validates each port with differential fuzzing across CRUST-bench and DARPA TRACTOR. First author on PSBayes, a Bayesian estimator of residual fuzzing risk built on Google FuzzBench and LLVM, accepted at ICSE 2027.",
       skills: ["Python", "Rust", "C", "LLVM", "FuzzBench", "AWS", "Docker", "Bash"],
       href: "https://github.com/Srivatsa03",
     },

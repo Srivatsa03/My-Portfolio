@@ -6,7 +6,7 @@ context: CS476 Programming Language Design
 role: Solo
 dates: Nov 2024
 status: Complete
-order: 11
+order: 12
 featured: false
 cover: /projects/wuzzyfuzz.png
 stack: [Scala 3, sbt, ScalaTest]

@@ -6,7 +6,7 @@ context: On PyPI and the GitHub Marketplace
 role: Author and maintainer
 dates: Jun 2026 - Present
 status: v0.8.0, beta, actively maintained
-order: 1
+order: 2
 featured: true
 cover: /projects/media/rag-redteam-hero.jpg
 hero: /projects/media/rag-redteam-hero.jpg

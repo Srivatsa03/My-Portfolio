@@ -6,7 +6,7 @@ context: CS588 Security and Privacy in Networked and Distributed Systems
 role: Solo
 dates: Apr 2025
 status: Complete
-order: 12
+order: 13
 featured: false
 cover: /projects/mtproto.png
 stack: [Python, Flask, Socket.IO, SQLAlchemy, PyCryptodome, WebCrypto]

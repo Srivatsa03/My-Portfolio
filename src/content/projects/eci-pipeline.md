@@ -6,7 +6,7 @@ context: Team capstone with TransUnion
 role: Built the SENTINEL console, the FastAPI service and the evaluation on a student team
 dates: Jan 2026 - Aug 2026
 status: Delivered, live console online
-order: 5
+order: 6
 featured: true
 cover: /projects/media/eci-console.jpg
 hero: /projects/media/eci-console.jpg

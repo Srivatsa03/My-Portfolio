@@ -6,7 +6,7 @@ context: Responsible AI Engineering, team of 6
 role: Built the provenance logging, build-time commit injection, the Kafka ingestion notebook and the Docker setup
 dates: Mar 2025 - May 2025
 status: Complete
-order: 8
+order: 9
 featured: false
 cover: /projects/movie-recommendation.png
 media:

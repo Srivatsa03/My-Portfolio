@@ -9,7 +9,7 @@ imageAlt: "When to stop fuzzing: a Bayesian answer to a wall-clock question."
 
 "Run it for 24 hours" is not a stopping rule. It is a budget with a stopping rule bolted on afterward.
 
-The real question is: when you turn a fuzzing campaign off, how much undiscovered risk are you still carrying? That is the question my research answers, and it is the subject of a paper I am first author on, currently under submission.
+The real question is: when you turn a fuzzing campaign off, how much undiscovered risk are you still carrying? That is the question my research answers, and it is the subject of a paper I am first author on, accepted at ICSE 2027.
 
 ## PSBayes
 

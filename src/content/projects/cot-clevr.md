@@ -6,7 +6,7 @@ context: CS533 Deep Learning for NLP, team of 2
 role: Wrote the model, dataset and training code, ran every evaluation and led the report
 dates: Jan 2026 - May 2026
 status: Complete
-order: 7
+order: 8
 featured: false
 cover: /projects/media/cot-clevr-overall.png
 coverFit: contain

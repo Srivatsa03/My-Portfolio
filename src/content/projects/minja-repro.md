@@ -6,8 +6,8 @@ context: Reproduction of arXiv:2503.03704
 role: Author
 dates: Oct 2026 - Present
 status: v0.1.0, alpha, first real-model run done
-order: 3
-featured: true
+order: 4
+featured: false
 cover: /projects/minja-repro.png
 stack: [Python, Groq, Llama Prompt Guard 2, pytest]
 links:
