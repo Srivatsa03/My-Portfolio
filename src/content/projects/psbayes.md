@@ -13,6 +13,8 @@ stack: [Python, LLVM, libFuzzer, Google FuzzBench, Docker, AWS EC2]
 links:
   - label: View the artifact
     href: https://github.com/Srivatsa03/psbayes-artifact
+  - label: FuzzBench fork
+    href: https://github.com/Srivatsa03/fuzzbench
 flow:
   - name: Instrumented fuzzer
     detail: Patches to LLVM's libFuzzer so every run logs, per seed, how many attempts succeeded and how many failed.
@@ -25,7 +27,7 @@ flow:
   - name: Shared ground truth
     detail: Every estimator, the baselines and ours, is scored against the same trials-to-discovery ground truth.
   - name: Artifact
-    detail: One notebook parses the raw campaign logs, runs every estimator and regenerates every table and figure in the paper.
+    detail: The raw campaign logs, the libFuzzer patch, the pinned FuzzBench fork and LLVM commit it ran on, and one notebook that runs every estimator and regenerates every table and figure in the paper.
 results:
   - value: ~24 points
     label: Lower weighted accuracy error for PSBayes99 than prior residual-risk estimators
@@ -72,4 +74,4 @@ The artifact has the raw campaign logs and the notebook, so the paper's tables a
 
 ## Limits
 
-PSBayes99's threshold is a calibrated test statistic, so it comes with no formal hypothesis-test guarantee. The evaluation covers one benchmark suite, and the model assumes the fuzzer picks seeds uniformly.
+The evaluation covers one benchmark suite, eight FuzzBench programs, and the evaluated estimator assumes the fuzzer picks seeds uniformly.

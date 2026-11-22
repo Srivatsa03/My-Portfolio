@@ -262,15 +262,6 @@ export const data = {
       link: "https://github.com/BerriAI/litellm/pull/38164",
     },
     {
-      repo: "567-labs/instructor",
-      stars: "13k+",
-      status: "PR #2673 · open",
-      merged: false,
-      title: "Fixing an SSRF guard that IPv6 transition addresses slip past",
-      body: "instructor's remote-media guard trusted ipaddress.is_global, which treats IPv6 transition formats carrying an internal IPv4 as public. On NAT64 networks, including IPv6-only AWS and GCP subnets, a URL like that reaches the cloud metadata endpoint. The fix rejects them. Open.",
-      link: "https://github.com/567-labs/instructor/pull/2673",
-    },
-    {
       repo: "stanfordnlp/dspy",
       stars: "37k+",
       status: "PR #9942 · open",
