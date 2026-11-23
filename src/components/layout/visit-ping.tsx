@@ -34,20 +34,34 @@ export function VisitPing() {
       ref = sessionStorage.getItem("sk_r");
     } catch {}
 
-    fetch("/api/visit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        path: pathname,
-        ref,
-        referrer: newSession ? document.referrer : "",
-        id: v?.id,
-        n: v?.n,
-        first: v?.first,
-        newSession,
-      }),
-      keepalive: true,
-    }).catch(() => {});
+    const send = (hints: { model?: string; platformVersion?: string }) =>
+      fetch("/api/visit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          path: pathname,
+          ref,
+          referrer: newSession ? document.referrer : "",
+          id: v?.id,
+          n: v?.n,
+          first: v?.first,
+          newSession,
+          // Screen size tells iPhone models apart; Android Chrome reports its model directly.
+          screen: { w: window.screen.width, h: window.screen.height, r: window.devicePixelRatio },
+          model: hints.model,
+          osVersion: hints.platformVersion,
+        }),
+        keepalive: true,
+      }).catch(() => {});
+
+    const uaData = (navigator as Navigator & {
+      userAgentData?: { getHighEntropyValues(h: string[]): Promise<{ model?: string; platformVersion?: string }> };
+    }).userAgentData;
+    if (uaData) {
+      uaData.getHighEntropyValues(["model", "platformVersion"]).then(send, () => send({}));
+    } else {
+      send({});
+    }
   }, [pathname]);
 
   return null;
