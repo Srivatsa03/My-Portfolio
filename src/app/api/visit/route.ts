@@ -17,8 +17,21 @@ export async function POST(req: NextRequest) {
   const none = new NextResponse(null, { status: 204 });
 
   // Only the site's own pages may ping, so nobody can flood the alerts.
-  const origin = req.headers.get("origin");
-  if (!origin || new URL(origin).host !== req.headers.get("host")) {
+  // iPhone Safari can leave out Origin on this request, so Referer and
+  // Sec-Fetch-Site count too; a header that names another site is refused.
+  const host = req.headers.get("host");
+  const origin = req.headers.get("origin") === "null" ? null : req.headers.get("origin");
+  const referer = req.headers.get("referer");
+  const site = req.headers.get("sec-fetch-site");
+  const hostOf = (u: string) => {
+    try {
+      return new URL(u).host;
+    } catch {
+      return "";
+    }
+  };
+  if ((origin && hostOf(origin) !== host) || (!origin && referer && hostOf(referer) !== host) || (site && site !== "same-origin")) {
+    console.warn("visit refused", { origin, referer, site, host });
     return new NextResponse(null, { status: 403 });
   }
 
