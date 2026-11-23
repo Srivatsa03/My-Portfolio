@@ -8,6 +8,7 @@ import { data } from "@/data/data";
 import { LiquidWallpaper } from "@/components/layout/liquid-wallpaper";
 import { LiquidLens } from "@/components/layout/liquid-lens";
 import { Analytics } from "@vercel/analytics/next";
+import { VisitPing } from "@/components/layout/visit-ping";
 import { CommandPalette } from "@/components/command-palette/command-palette";
 import { getAllPosts } from "@/lib/blog";
 import { getAllProjects } from "@/lib/projects";
@@ -96,6 +97,7 @@ export default function RootLayout({
             <Footer />
           </ThemeProvider>
           <Analytics />
+          <VisitPing />
         </body>
       </html>
     </ViewTransitions>
