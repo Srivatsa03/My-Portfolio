@@ -31,10 +31,10 @@ const pacifico = Pacifico({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://srivatsa-kamballa.vercel.app"),
-  title: "Srivatsa Kamballa - Software Engineer",
+  metadataBase: new URL("https://www.skamballa.dev"),
+  title: "Srivatsa Kamballa - AI Engineer",
   description:
-    "Srivatsa Kamballa — software, AI platform, and DevOps/SRE engineer working on the security and reliability of AI pipelines.",
+    "Srivatsa Kamballa is an AI engineer who builds AI agents and the evals that prove they work, with 10 merged PRs in LiteLLM, LlamaIndex, Pydantic and Haystack and a first-author ICSE 2027 paper.",
   icons: {
     icon: [
       { url: "/logo/logo.svg", type: "image/svg+xml" },       
@@ -46,15 +46,15 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: "https://srivatsa-kamballa.vercel.app",
-    title: "Srivatsa Kamballa — Software Engineer",
-    description: "Software Engineer who breaks what he builds.",
+    url: "https://www.skamballa.dev",
+    title: "Srivatsa Kamballa — AI Engineer",
+    description: "I build AI agents, and the evals that prove they work.",
     siteName: "Srivatsa Kamballa",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Srivatsa Kamballa — Software Engineer",
-    description: "Software Engineer who breaks what he builds.",
+    title: "Srivatsa Kamballa — AI Engineer",
+    description: "I build AI agents, and the evals that prove they work.",
   },
   alternates: {
     types: {

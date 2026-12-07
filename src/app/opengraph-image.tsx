@@ -64,7 +64,7 @@ export default async function OGImage() {
                             letterSpacing: "-0.02em",
                         }}
                     >
-                        Software Engineer who breaks what he builds.
+                        AI Engineer who proves what he builds.
                     </div>
                 </div>
 

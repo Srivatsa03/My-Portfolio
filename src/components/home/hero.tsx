@@ -94,9 +94,9 @@ export default function Hero() {
                                     </span>
                                 </p>
                                 <p className="on-photo text-base subpixel-antialiased tracking-tight font-medium sm:text-2xl text-center text-foreground/90">
-                                    A Software Engineer who{" "}
+                                    An AI Engineer who{" "}
                                     <span className="font-script font-normal text-[1.05em] leading-none align-baseline">
-                                        breaks what he builds
+                                        proves what he builds
                                     </span>
                                     .
                                 </p>

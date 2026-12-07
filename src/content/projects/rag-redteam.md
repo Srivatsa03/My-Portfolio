@@ -1,12 +1,12 @@
 ---
 title: rag-redteam
-tagline: An open-source scanner that attacks your RAG pipeline for prompt injection and document leakage, and fails CI the moment it gets more exploitable.
+tagline: An open-source eval tool for RAG pipelines that measures how often prompt injection and document leaks get through, with confidence intervals, and fails CI when the numbers get worse.
 category: Open source
 context: On PyPI and the GitHub Marketplace
 role: Author and maintainer
 dates: Jun 2026 - Present
 status: v0.8.0, beta, actively maintained
-order: 2
+order: 6
 featured: true
 cover: /projects/media/rag-redteam-hero.jpg
 hero: /projects/media/rag-redteam-hero.jpg

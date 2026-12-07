@@ -14,8 +14,8 @@ const FALLBACK_REPO_URL = "https://github.com/Srivatsa03/My-Portfolio";
 // Footer tagline rotates between two role-agnostic lines so the site reads
 // broad (full-stack, AI/ML, data, SRE, software) instead of DevOps-only.
 const TAGLINES = [
-    "Pleasantly difficult to put in one box: full-stack apps, ML and RAG pipelines, data plumbing, and the infrastructure holding it all up. I build things, then break them before production does it for me.",
-    "I'd give you a job title, but I keep outgrowing them: full-stack, AI/ML, data, and the infra that survives on-call. The throughline is simple, I build software, then try very hard to break it.",
+    "Pleasantly difficult to put in one box: full-stack apps, ML and RAG pipelines, data plumbing, and the infrastructure holding it all up. I build things, then test them hard before production does it for me.",
+    "I'd give you a job title, but I keep outgrowing them: full-stack, AI/ML, data, and the infra that survives on-call. The throughline is simple, I build software, then prove it works.",
 ];
 
 export const Footer = () => {

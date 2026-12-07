@@ -1,12 +1,12 @@
 ---
 title: ECI Pipeline (SENTINEL)
-tagline: Watches Android security, CVE and policy feeds, works out what actually changed, and turns the significant changes into cited risk tickets.
+tagline: An LLM pipeline that reads Android platform, CVE and policy feeds, works out what actually changed, and turns the significant changes into cited tickets.
 category: Industry
 context: Team capstone with TransUnion
 role: Built the SENTINEL console, the FastAPI service and the evaluation on a student team
 dates: Jan 2026 - Aug 2026
 status: Delivered, live console online
-order: 6
+order: 5
 featured: true
 cover: /projects/media/eci-console.jpg
 hero: /projects/media/eci-console.jpg

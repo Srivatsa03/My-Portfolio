@@ -6,7 +6,7 @@ context: Accepted at ICSE 2027
 role: First of six authors. Implementation, experiments and writing.
 dates: Oct 2025 - Jun 2026
 status: Main research track, artifact public
-order: 1
+order: 4
 featured: true
 cover: /projects/psbayes.png
 stack: [Python, LLVM, libFuzzer, Google FuzzBench, Docker, AWS EC2]

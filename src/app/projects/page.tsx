@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const ORDER: { category: ProjectCategory; blurb: string }[] = [
   { category: "Open source", blurb: "Tools I build and maintain in public." },
   { category: "Industry", blurb: "Systems built with and for company partners." },
-  { category: "Research", blurb: "Fuzzing and code-translation research at UIC with Penn State collaborators." },
+  { category: "Research", blurb: "Research on knowing when testing is done, from fuzzing to LLM code translation, at UIC with Penn State collaborators." },
   { category: "Coursework", blurb: "Course projects, with my part on team projects spelled out." },
   { category: "Personal", blurb: "Builds I did to learn a stack end to end." },
 ];

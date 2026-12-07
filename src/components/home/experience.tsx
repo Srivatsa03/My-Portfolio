@@ -47,7 +47,7 @@ export default function Experience() {
             date="Aug 2024 - May 2026"
             description="GPA 3.88 / 4.00"
             location="Chicago, IL"
-            skills={["Fuzzing", "Bayesian Estimation", "Deep Learning", "Systems", "LLM Security"]}
+            skills={["Fuzzing", "Bayesian Estimation", "Deep Learning", "Systems", "LLM Evaluation"]}
             href="https://www.uic.edu"
           />
           <ExperienceItem

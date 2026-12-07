@@ -1,12 +1,12 @@
 ---
 title: minja-repro
-tagline: An independent reimplementation of MINJA, a memory-poisoning attack on LLM agents that needs nothing but ordinary queries, plus the confidence intervals the paper left out.
+tagline: An independent reproduction of MINJA, a study of how an LLM agent's memory can be steered through ordinary queries, plus the confidence intervals the paper left out.
 category: Open source
 context: Reproduction of arXiv:2503.03704
 role: Author
 dates: Oct 2026 - Present
 status: v0.1.0, alpha, first real-model run done
-order: 4
+order: 7
 featured: false
 cover: /projects/minja-repro.png
 stack: [Python, Groq, Llama Prompt Guard 2, pytest]

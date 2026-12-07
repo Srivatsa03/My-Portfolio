@@ -1,12 +1,12 @@
 ---
 title: smcp-gateway
-tagline: A security gateway for MCP tool calls, built from a paper that shipped no code, and tested with real LLM agents in the agent's seat.
+tagline: A gateway that checks every tool call an AI agent makes over MCP, built from a paper that shipped no code and tested with real LLM agents across 405 runs.
 category: Open source
 context: Implementation of arXiv:2602.01129
 role: Author
 dates: Oct 2026 - Present
 status: v0.3.0, alpha
-order: 3
+order: 1
 featured: true
 cover: /projects/smcp-gateway.png
 stack: [Python, MCP, Ed25519, Streamable HTTP, pytest, GitHub Actions]
