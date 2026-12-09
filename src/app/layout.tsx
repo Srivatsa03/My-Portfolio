@@ -56,6 +56,9 @@ export const metadata: Metadata = {
     title: "Srivatsa Kamballa — AI Engineer",
     description: "I build AI agents, and the evals that prove they work.",
   },
+  verification: {
+    google: "XjOVowaYeXPGOuauCGbzaWu3p6w6R0aIZ4PubUq8i-4",
+  },
   alternates: {
     types: {
       "application/rss+xml": "/feed.xml",
