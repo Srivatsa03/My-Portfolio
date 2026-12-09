@@ -18,12 +18,11 @@ interface ScratchToRevealProps {
   resetKey?: string | number;
 }
 
-const BRUSH = 16;
+const BRUSH = 14;
 
-// A thin white ring (22px), centered on the pointer by its 11 11 hotspot.
-// It marks where the brush scratches without covering the card.
+// A small white dot (20px), centered on the pointer by its 10 10 hotspot.
 const CURSOR =
-  "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgdmlld0JveD0iMCAwIDIyIDIyIj48Y2lyY2xlIGN4PSIxMSIgY3k9IjExIiByPSI5LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLW9wYWNpdHk9IjAuNSIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMTEiIGN5PSIxMSIgcj0iOS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+') 11 11, auto";
+  "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDIwIDIwIj48Y2lyY2xlIGN4PSIxMCIgY3k9IjEwIiByPSI5IiBzdHlsZT0iZmlsbDojZmZmO3N0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxcHg7IiAvPjwvc3ZnPg==') 10 10, auto";
 
 export const ScratchToReveal: React.FC<ScratchToRevealProps> = ({
   minScratchPercentage = 50,
