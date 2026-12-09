@@ -8,6 +8,7 @@ dates: Nov 2024
 status: Complete
 order: 12
 featured: false
+draft: true
 cover: /projects/wuzzyfuzz.png
 stack: [Scala 3, sbt, ScalaTest]
 links:

@@ -8,6 +8,7 @@ dates: Oct 2026 - Present
 status: v0.1.0, alpha, first real-model run done
 order: 7
 featured: false
+draft: true
 cover: /projects/minja-repro.png
 stack: [Python, Groq, Llama Prompt Guard 2, pytest]
 links:

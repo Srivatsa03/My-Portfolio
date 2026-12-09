@@ -8,6 +8,7 @@ dates: Apr 2025
 status: Complete
 order: 13
 featured: false
+draft: true
 cover: /projects/mtproto.png
 stack: [Python, Flask, Socket.IO, SQLAlchemy, PyCryptodome, WebCrypto]
 links:

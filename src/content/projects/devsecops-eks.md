@@ -8,6 +8,7 @@ dates: Mar 2026
 status: Complete
 order: 11
 featured: false
+draft: true
 cover: /projects/devsecops-eks.png
 stack: [AWS EKS, Terraform, Jenkins, SonarQube, Trivy, Docker, ECR]
 links:
