@@ -23,6 +23,12 @@ export interface ProjectResult {
   source: string;
 }
 
+/** A headline number shown near the top of the page, in plain words. */
+export interface ProjectHighlight {
+  value: string;
+  label: string;
+}
+
 /** A screenshot, demo GIF or chart from the project's own repo. */
 export interface ProjectMedia {
   src: string;
@@ -58,6 +64,7 @@ export interface Project {
   links: ProjectLink[];
   flow: ProjectStage[];
   results: ProjectResult[];
+  highlights: ProjectHighlight[];
   content: string;
   headings: Heading[];
 }
@@ -86,8 +93,10 @@ function readProject(file: string): Project {
     links: data.links ?? [],
     flow: data.flow ?? [],
     results: data.results ?? [],
+    highlights: data.highlights ?? [],
     content,
-    headings: extractHeadings(content),
+    // Headings inside the collapsed technical details stay out of the contents list.
+    headings: extractHeadings(content.split(/<!--\s*details\s*-->/)[0]),
   };
 }
 
@@ -117,17 +126,19 @@ export function getProjectBySlug(slug: string): Project | null {
   return project.draft ? null : project;
 }
 
+export type BodyPartKind = "html" | "flow" | "results" | "media" | "highlights" | "details";
+
 /**
  * Splits the body at the <!-- flow -->, <!-- results --> and <!-- media -->
  * markers so the page can drop the diagram, the results table and the
  * screenshots in where the prose refers to them. Each part is rendered to HTML separately.
  */
 export async function renderProjectBody(content: string) {
-  const parts = content.split(/<!--\s*(flow|results|media)\s*-->/);
-  const out: { kind: "html" | "flow" | "results" | "media"; html?: string }[] = [];
+  const parts = content.split(/<!--\s*(flow|results|media|highlights|details)\s*-->/);
+  const out: { kind: BodyPartKind; html?: string }[] = [];
   for (let i = 0; i < parts.length; i++) {
     if (i % 2 === 1) {
-      out.push({ kind: parts[i] as "flow" | "results" | "media" });
+      out.push({ kind: parts[i] as BodyPartKind });
     } else if (parts[i].trim()) {
       out.push({ kind: "html", html: await renderMarkdown(parts[i]) });
     }

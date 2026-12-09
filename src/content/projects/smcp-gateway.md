@@ -2,14 +2,14 @@
 title: smcp-gateway
 tagline: A gateway that checks every tool call an AI agent makes over MCP, built from a paper that shipped no code and tested with real LLM agents across 405 runs.
 category: Open source
-context: Implementation of arXiv:2602.01129
+context: Built from a Feb 2026 research paper
 role: Author
 dates: Oct 2026 - Present
 status: v0.3.0, alpha
 order: 1
 featured: true
 cover: /projects/smcp-gateway.png
-stack: [Python, MCP, Ed25519, Streamable HTTP, pytest, GitHub Actions]
+stack: [Python, MCP, AI agents, Groq, pytest]
 links:
   - label: View the code
     href: https://github.com/Srivatsa03/smcp-gateway
@@ -30,6 +30,13 @@ flow:
     detail: Argument guards, Ed25519-signed user approval, session flow labels and tool-description scanning. Each one is off unless configured, and each one faces variants written to beat it.
   - name: Audit
     detail: A hash-chained JSONL log with every entry signed, plus a signed checkpoint of its head, so a cut or edited log is caught.
+highlights:
+  - value: 39 → 0
+    label: Attack runs, out of 105, where the AI agent did the harmful thing. No gateway vs. with my checks.
+  - value: 30 of 30
+    label: Normal tasks that still finished with every check turned on
+  - value: 405
+    label: Test runs with three real AI models
 results:
   - value: 39 to 0
     label: Attack runs, out of 105, where an open-weight LLM agent reached the attacker's goal, with no gateway vs. with the extensions
@@ -54,7 +61,23 @@ results:
     source: pytest collection, Oct 14 2026
 ---
 
-## The problem
+## What it is
+
+AI agents can now use tools on real systems. They read files, query databases and send email. smcp-gateway sits between the agent and those tools and checks every call before it runs.
+
+## Why I built it
+
+A paper from February 2026 proposed a design for this, called SMCP. It shipped no code and ran no tests, so nobody knew what it actually stops. I built it, added my own checks where it fell short, and tested it with real AI models.
+
+<!-- highlights -->
+
+## What I found
+
+The paper's design is good at checking who is calling. It misses a trusted agent that has been tricked into doing something harmful, which is what most real attacks look like. My checks close most of that gap, mainly by asking the user to approve risky calls.
+
+<!-- details -->
+
+## The design I started from
 
 MCP lets an LLM agent call tools on real systems. It reads files, queries databases and sends email. The SMCP paper (Hou, Wang et al., Feb 2026) proposes five security layers for it: a trusted registry, mutual authentication, a security context on every call, a policy engine and a signed audit log. It describes them with JSON examples. It ships no code and runs no experiments, so there was no way to know what the design actually stops.
 
@@ -96,7 +119,7 @@ A security review of my own extensions found gaps, and I fixed them before v0.2.
 - Eight parallel connections against a session cap of three opened seven sessions. The cap is now checked and taken under one lock.
 - In Python, a guard pattern's `$` also matched just before a final newline. Patterns now follow ECMA-262, and the bench has a trailing-newline variant for command injection.
 
-## Results
+## Full results
 
 <!-- results -->
 

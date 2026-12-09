@@ -9,6 +9,7 @@ import { ProjectFlow } from "@/components/projects/project-flow";
 import { ProjectResults } from "@/components/projects/project-results";
 import { ProjectFacts } from "@/components/projects/project-facts";
 import { ProjectMedia } from "@/components/projects/project-media";
+import { ProjectHighlights } from "@/components/projects/project-highlights";
 import Image from "next/image";
 import { IconArrowLeft, IconBrandGithub, IconExternalLink } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
@@ -54,6 +55,18 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   const parts = await renderProjectBody(project.content);
+  // Everything after <!-- details --> goes in a section that stays closed
+  // until the reader asks for it, so the page opens short and plain.
+  const cut = parts.findIndex((p) => p.kind === "details");
+  const main = cut === -1 ? parts : parts.slice(0, cut);
+  const extra = cut === -1 ? [] : parts.slice(cut + 1);
+  const renderPart = (part: (typeof parts)[number], i: number) => {
+    if (part.kind === "flow") return <ProjectFlow key={i} stages={project.flow} />;
+    if (part.kind === "results") return <ProjectResults key={i} results={project.results} />;
+    if (part.kind === "media") return <ProjectMedia key={i} items={project.media} />;
+    if (part.kind === "highlights") return <ProjectHighlights key={i} items={project.highlights} />;
+    return <div key={i} className={proseClasses} dangerouslySetInnerHTML={{ __html: part.html ?? "" }} />;
+  };
   const repo = repoOf(project);
   const all = getAllProjects();
   const next = all[(all.findIndex((p) => p.slug === slug) + 1) % all.length];
@@ -125,14 +138,17 @@ export default async function ProjectPage({ params }: Props) {
               <ProjectFacts project={project} />
             </div>
 
-            {parts.map((part, i) => {
-              if (part.kind === "flow") return <ProjectFlow key={i} stages={project.flow} />;
-              if (part.kind === "results") return <ProjectResults key={i} results={project.results} />;
-              if (part.kind === "media") return <ProjectMedia key={i} items={project.media} />;
-              return (
-                <div key={i} className={proseClasses} dangerouslySetInnerHTML={{ __html: part.html ?? "" }} />
-              );
-            })}
+            {main.map(renderPart)}
+            {extra.length > 0 && (
+              <details className="group mt-10 rounded-[1.5rem] border border-border/60 px-5 py-4 sm:px-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between text-base font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+                  Technical details
+                  <span className="text-sm font-normal text-muted-foreground group-open:hidden">Show</span>
+                  <span className="hidden text-sm font-normal text-muted-foreground group-open:inline">Hide</span>
+                </summary>
+                <div className="mt-6 [&>div:first-child>h2:first-child]:mt-0">{extra.map((p, i) => renderPart(p, i + 1000))}</div>
+              </details>
+            )}
           </div>
 
           <aside className="hidden lg:block">
