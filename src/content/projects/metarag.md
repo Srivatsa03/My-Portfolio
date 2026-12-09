@@ -24,6 +24,13 @@ flow:
     detail: Generates an answer and cites the exact paragraph it came from, so every claim can be checked.
   - name: Batched GPU inference
     detail: Runs the model on batches spanning many documents at once, instead of calling it document by document.
+highlights:
+  - value: "93%"
+    label: "Retrieval precision across hundreds of client PDFs"
+  - value: "About 2/3"
+    label: "Less document-processing time on a 100+ GB pipeline"
+  - value: "About 1/3"
+    label: "Lower model latency from the same change"
 results:
   - value: 93%
     label: Retrieval precision across hundreds of client PDFs
@@ -35,6 +42,16 @@ results:
     label: Lower inference latency from the same batching change
     source: project measurements
 ---
+
+CCC Intelligent Solutions had hundreds of PDFs and needed answers from them that people could trust. I led a team of 5+ engineers to build a system that answers questions from those documents and points to the exact paragraph each answer came from.
+
+<!-- highlights -->
+
+The biggest speed-up was a simple idea: run the model on batches of many documents at once, instead of one document at a time.
+
+This was client work, so the code is private.
+
+<!-- details -->
 
 ## The problem
 
@@ -55,6 +72,3 @@ I led a team of 5+ engineers on it and designed the pipeline end to end, from pa
 
 <!-- results -->
 
-## A note on the code
-
-This was client work, so the code is private and there's no repo to link. For public code that shows the same retrieval and evaluation skills, see [ECI Pipeline](/projects/eci-pipeline) and [rag-redteam](/projects/rag-redteam).

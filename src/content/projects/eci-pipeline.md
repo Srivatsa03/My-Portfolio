@@ -32,6 +32,13 @@ flow:
     detail: For escalated items only, combines vector and graph retrieval into an action ticket with an owner, a risk level, next steps and citations.
   - name: SENTINEL console
     detail: A Next.js console over the FastAPI service, which can also run from an offline dataset with no database at all.
+highlights:
+  - value: "91.6%"
+    label: "Top result correct on 95 benchmark questions"
+  - value: "14"
+    label: "Live sources watched, with 381 snapshots and 10 tickets so far"
+  - value: "Live"
+    label: "The console is online and you can try it"
 results:
   - value: 91.6%
     label: Precision at rank 1 on 95 scored benchmark queries, identical for plain RAG, DeltaRAG and the full system
@@ -49,6 +56,20 @@ results:
     label: Feeds in the live console's source registry, with 381 snapshots and 10 action tickets
     source: live /api/stats
 ---
+
+A team capstone with TransUnion. Android changes every day: new vulnerabilities, API changes, Play Store policy updates. This pipeline watches those sources, notices what actually changed, and turns the important changes into tickets with the sources attached.
+
+## My part
+
+I built the console you can try live, the API behind it, and the evaluation.
+
+<!-- highlights -->
+
+## One honest result
+
+The extra retrieval layers we added scored the same as plain RAG, within about a point. I published that instead of hiding it. The next step is a harder test that can actually tell them apart.
+
+<!-- details -->
 
 ## The problem
 

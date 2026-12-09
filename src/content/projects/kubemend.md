@@ -36,6 +36,13 @@ flow:
     detail: A fix counts as healthy only after two consecutive clean reads. If the workload is still failing, kubemend reverts its own commit.
   - name: Record
     detail: An append-only SQLite journal tracks every incident, the revert rate and repeat offenders, shown in a read-only local console.
+highlights:
+  - value: "26 s"
+    label: "A good fix: the app recovered and the fix was kept"
+  - value: "76 s"
+    label: "A bad fix: caught as still failing and undone automatically"
+  - value: "195"
+    label: "Tests, plus a real-cluster demo that runs on every push"
 results:
   - value: 26 s
     label: Time for a good fix to recover in the live demo, after which the commit was kept
@@ -53,6 +60,22 @@ results:
     label: Tests, with zero runtime dependencies, and a CI job that runs the real-cluster demo on every push
     source: pytest collection and EVALUATION.md
 ---
+
+## The short version
+
+When something breaks in a Kubernetes cluster, kubemend finds the problem and fixes it. It never touches the cluster directly. Every fix is a one-line git commit that a person can read, and if the fix doesn't work, kubemend undoes it on its own.
+
+<!-- highlights -->
+
+## Why go through git
+
+Most tools that fix clusters need full access to them, and nobody trusts that at 3am. Going through git means every change is logged, reviewable and reversible, and kubemend never holds the keys to the cluster.
+
+## Where it stands
+
+It's an alpha, tested on a local cluster, not in production yet. The fixes come from fixed rules for now. Next is letting an AI model suggest fixes, kept behind the same safety checks.
+
+<!-- details -->
 
 ## The problem
 

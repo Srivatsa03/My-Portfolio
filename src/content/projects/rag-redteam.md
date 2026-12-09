@@ -41,6 +41,13 @@ flow:
     detail: Every rate gets a Clopper-Pearson 95% interval, plus a Beta-binomial residual-risk bound and an estimate of attack mechanisms not yet seen.
   - name: Report and CI gate
     detail: Results go out as terminal, Markdown, JSON or SARIF tagged with OWASP and MITRE ATLAS IDs, and the build fails on a threshold or on regression against an accepted baseline.
+highlights:
+  - value: "37% → 11%"
+    label: "Planted-instruction success on gpt-4o-mini, before vs. after the built-in defenses"
+  - value: "298"
+    label: "Clean test runs needed before you can claim 1% risk or less"
+  - value: "PyPI"
+    label: "Published, with a GitHub Action and adapters for LangChain, LlamaIndex and Haystack"
 results:
   - value: 37% to 11%
     label: Indirect prompt injection success, undefended vs. with the built-in defenses, on gpt-4o-mini
@@ -65,6 +72,24 @@ results:
     source: FINDINGS, Finding 5 (Chao1 estimate)
 ---
 
+## In one line
+
+A tool that checks whether a RAG system can be tricked by a planted document, measures how often it happens, and fails your CI build when the number gets worse.
+
+## Why I made it
+
+A test that says "all clear" after 4 tries looks exactly like one that ran 400. I wanted a tool that tells you how much a clean result actually proves.
+
+<!-- highlights -->
+
+<!-- media -->
+
+## What I learned
+
+My early defended pipeline looked clean at 4 tests per check and was still breakable at 300. I took that claim back, and every result I've walked back is listed in the repo.
+
+<!-- details -->
+
 ## The problem
 
 Teams test RAG systems in two ways. Evaluation tools like RAGAS and DeepEval score answer quality. LLM scanners like garak probe the model on its own. Neither tests the retrieval pipeline, the part that turns an untrusted document into trusted context. Anyone who can get text into your knowledge base can plant instructions the model will follow, and a better model only follows them more competently.
@@ -76,8 +101,6 @@ There was a second problem I kept running into. A scan that says "no vulnerabili
 <!-- flow -->
 
 The core package has zero runtime dependencies, so it drops into any CI job. A FastAPI, SQLite and React dashboard in the same repo stores scans and compares them over time.
-
-<!-- media -->
 
 ## Decisions and tradeoffs
 

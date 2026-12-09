@@ -28,6 +28,13 @@ flow:
     detail: Every estimator, the baselines and ours, is scored against the same trials-to-discovery ground truth.
   - name: Artifact
     detail: The raw campaign logs, the libFuzzer patch, the pinned FuzzBench fork and LLVM commit it ran on, and one notebook that runs every estimator and regenerates every table and figure in the paper.
+highlights:
+  - value: "ICSE 2027"
+    label: "First-author paper, main research track"
+  - value: "~24 points"
+    label: "Lower error than earlier estimators"
+  - value: "0.04%"
+    label: "How often the cautious version said stop too early"
 results:
   - value: ~24 points
     label: Lower weighted accuracy error for PSBayes99 than prior residual-risk estimators
@@ -42,6 +49,18 @@ results:
     label: Discovery rounds across the campaigns
     source: Paper evaluation
 ---
+
+## The question
+
+Fuzzing tests software by throwing millions of random inputs at it. It can run forever, so teams have to decide when to stop. PSBayes estimates how much risk is still left at any point, so a team can stop on a number instead of a guess.
+
+<!-- highlights -->
+
+## My part
+
+I came up with the per-seed model, built it, ran the experiments on AWS across 8 real-world programs, and wrote the paper as first of six authors. Everything is public, and one notebook rebuilds every table in the paper in about 10 minutes on a laptop.
+
+<!-- details -->
 
 ## The problem
 
