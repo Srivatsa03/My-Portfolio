@@ -142,7 +142,7 @@ export function CustomCursor() {
       }}
     >
       {emoji === "dot" ? (
-        <span className="block h-3 w-3 rounded-full bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.7)]" />
+        <span className="block h-4 w-4 rounded-full bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.7)]" />
       ) : (
         emoji
       )}
