@@ -141,7 +141,11 @@ export function CustomCursor() {
         willChange: "transform",
       }}
     >
-      {emoji}
+      {emoji === "dot" ? (
+        <span className="block h-3 w-3 rounded-full bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.7)]" />
+      ) : (
+        emoji
+      )}
     </div>,
     document.body,
   );

@@ -20,11 +20,6 @@ interface ScratchToRevealProps {
 
 const BRUSH = 14;
 
-// A small white dot (12px), centered on the pointer by its 6 6 hotspot,
-// so it sits smaller than the 24px emoji cursors on the other tiles.
-const CURSOR =
-  "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgdmlld0JveD0iMCAwIDEyIDEyIj48Y2lyY2xlIGN4PSI2IiBjeT0iNiIgcj0iNS4yNSIgc3R5bGU9ImZpbGw6I2ZmZjtzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MXB4OyIgLz48L3N2Zz4=') 6 6, auto";
-
 export const ScratchToReveal: React.FC<ScratchToRevealProps> = ({
   minScratchPercentage = 50,
   onComplete,
@@ -175,7 +170,10 @@ export const ScratchToReveal: React.FC<ScratchToRevealProps> = ({
       <canvas
         ref={canvasRef}
         className="absolute inset-0 z-10 h-full w-full"
-        style={{ cursor: CURSOR }}
+        // The site's own cursor draws a small dot here. It's an element, not a
+        // CSS cursor image, so it stays sharp on Retina screens.
+        data-cursor-emoji="dot"
+        style={{ cursor: "none" }}
         onPointerDown={(e) => {
           if (done.current) return;
           e.currentTarget.setPointerCapture(e.pointerId);
