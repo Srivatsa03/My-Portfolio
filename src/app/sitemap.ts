@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { getAllProjects } from "@/lib/projects";
 
-const SITE_URL = "https://srivatsa-kamballa.vercel.app";
+const SITE_URL = "https://www.skamballa.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

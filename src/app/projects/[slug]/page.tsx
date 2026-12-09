@@ -14,7 +14,7 @@ import Image from "next/image";
 import { IconArrowLeft, IconBrandGithub, IconExternalLink } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 
-const SITE_URL = "https://srivatsa-kamballa.vercel.app";
+const SITE_URL = "https://www.skamballa.dev";
 
 interface Props {
   params: Promise<{ slug: string }>;
