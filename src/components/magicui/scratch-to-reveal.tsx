@@ -20,9 +20,10 @@ interface ScratchToRevealProps {
 
 const BRUSH = 14;
 
-// A small white dot (20px), centered on the pointer by its 10 10 hotspot.
+// A small white dot (12px), centered on the pointer by its 6 6 hotspot,
+// so it sits smaller than the 24px emoji cursors on the other tiles.
 const CURSOR =
-  "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDIwIDIwIj48Y2lyY2xlIGN4PSIxMCIgY3k9IjEwIiByPSI5IiBzdHlsZT0iZmlsbDojZmZmO3N0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxcHg7IiAvPjwvc3ZnPg==') 10 10, auto";
+  "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgdmlld0JveD0iMCAwIDEyIDEyIj48Y2lyY2xlIGN4PSI2IiBjeT0iNiIgcj0iNS4yNSIgc3R5bGU9ImZpbGw6I2ZmZjtzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MXB4OyIgLz48L3N2Zz4=') 6 6, auto";
 
 export const ScratchToReveal: React.FC<ScratchToRevealProps> = ({
   minScratchPercentage = 50,
