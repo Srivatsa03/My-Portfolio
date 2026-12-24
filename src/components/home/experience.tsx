@@ -120,7 +120,7 @@ export default function Experience() {
                   A Bayesian Approach to Estimating Residual Risk of Fuzzing
                 </p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  First author &middot; accepted at ICSE 2027
+                  First author &middot; accepted at ICSE 2027 without revisions, one of 119 papers out of 2,375 submissions
                 </p>
               </div>
             </div>

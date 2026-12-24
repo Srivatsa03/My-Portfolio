@@ -30,7 +30,7 @@ flow:
     detail: The raw campaign logs, the libFuzzer patch, the pinned FuzzBench fork and LLVM commit it ran on, and one notebook that runs every estimator and regenerates every table and figure in the paper.
 highlights:
   - value: "ICSE 2027"
-    label: "First-author paper, main research track"
+    label: "First-author paper, accepted without revisions (119 of 2,375)"
   - value: "~24 points"
     label: "Lower error than earlier estimators"
   - value: "0.04%"
@@ -66,7 +66,7 @@ I came up with the per-seed model, built it, ran the experiments on AWS across 8
 
 Fuzzing can't prove there are no bugs left, so the real question is when to stop, and how much risk you still carry when you do. The standard estimators give each seed a single point estimate and don't say how much evidence sits behind it. A seed that has barely been fuzzed can then dominate the prediction.
 
-PSBayes models each seed's success rate as its own Beta posterior. I came up with the per-seed model, built it, ran the experiments and wrote the paper as first of six authors. It was accepted at ICSE 2027, in the main research track.
+PSBayes models each seed's success rate as its own Beta posterior. I came up with the per-seed model, built it, ran the experiments and wrote the paper as first of six authors. It was accepted at ICSE 2027 without revisions, one of 119 papers out of 2,375 submissions to the main research track.
 
 ## How it works
 
