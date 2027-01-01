@@ -24,17 +24,6 @@ export const data = {
       skills: ["AWS", "Terraform", "Ansible", "Docker", "Kubernetes", "LangChain", "FastAPI", "pgvector"],
       href: "https://github.com/Srivatsa03",
     },
-    {
-      image: "/experience/musigma.png",
-      company: "Mu Sigma",
-      role: "Software Engineer",
-      date: "May 2023 - Jun 2024",
-      location: "Bangalore, India",
-      description:
-        "Wrote the Python modules that turn demand, inventory and capacity into daily build plans for 2 US plants of a global medical-technology manufacturer, and automated weekly data prep from 6 hours to under 2.",
-      skills: ["Python", "SQL", "Pandas", "Airflow", "Azure Data Factory", "Power BI", "React", "Java"],
-      href: "https://www.mu-sigma.com",
-    },
   ],
 
   contact: [
